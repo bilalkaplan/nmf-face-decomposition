@@ -18,7 +18,7 @@ def nmf(X, k, max_iter=400):
         W = W * (X @ H.T) / (W @ (H @ H.T) + eps)
         H = H * (W.T @ X) / ((W.T @ W) @ H + eps)
 
-        if (i + 1) % 10 == 0:
+        if (i + 1) % 10 == 0 or i == max_iter - 1:
             hatalar.append(np.linalg.norm(X - W @ H))
 
     return W, H, hatalar
@@ -32,22 +32,24 @@ print(f"Veri boyutu: {X.shape} | Aralık: [{X.min():.2f}, {X.max():.2f}]")
 
 os.makedirs("outputs", exist_ok=True)
 k_listesi = [5, 10, 20]
+max_iter = 400
 sonuclar = {}
 
 # 2. Farklı bileşen sayıları için NMF çalıştırma
 for k in k_listesi:
-    W, H, hatalar = nmf(X, k, max_iter=400)
+    W, H, hatalar = nmf(X, k, max_iter=max_iter)
     goreli_hata = 100 * hatalar[-1] / np.linalg.norm(X)
     sonuclar[k] = (W, H, hatalar)
     print(f"k = {k:2d} | Frobenius Hata: {hatalar[-1]:.2f} | Göreli Hata: %{goreli_hata:.2f}")
 
     # 3. H matrisindeki temel desenleri (basis image) görselleştirme
-    satir = 1 if k <= 10 else 2
-    sutun = k if k <= 10 else 10
+    sutun = min(k, 10)
+    satir = int(np.ceil(k / sutun))
     fig, axes = plt.subplots(satir, sutun, figsize=(sutun * 1.4, satir * 1.7))
     for i, ax in enumerate(np.array(axes).flat):
-        ax.imshow(H[i].reshape(64, 64), cmap="gray_r")
-        ax.set_title(f"B{i + 1}", fontsize=9)
+        if i < k:
+            ax.imshow(H[i].reshape(64, 64), cmap="gray_r")
+            ax.set_title(f"B{i + 1}", fontsize=9)
         ax.axis("off")
     plt.suptitle(f"NMF Temel Desenleri (k = {k})", fontsize=12)
     plt.tight_layout()
@@ -56,7 +58,7 @@ for k in k_listesi:
 
 # 4. Yakınsama eğrileri karşılaştırması
 plt.figure(figsize=(7, 4))
-iterasyonlar = range(10, 401, 10)
+iterasyonlar = [i + 1 for i in range(max_iter) if (i + 1) % 10 == 0 or i == max_iter - 1]
 for k in k_listesi:
     plt.plot(iterasyonlar, sonuclar[k][2], label=f"k = {k}")
 plt.title("NMF Yakınsama Eğrisi")
@@ -70,8 +72,8 @@ plt.close()
 
 # 5. Örnek yüzler için orijinal vs yeniden yapılandırma (W @ H)
 ornekler = [0, 30, 120]
-fig, axes = plt.subplots(len(ornekler), 4, figsize=(8, 6))
-basliklar = ["Orijinal", "k = 5", "k = 10", "k = 20"]
+basliklar = ["Orijinal"] + [f"k = {k}" for k in k_listesi]
+fig, axes = plt.subplots(len(ornekler), len(basliklar), figsize=(2 * len(basliklar), 6), squeeze=False)
 for r, idx in enumerate(ornekler):
     goruntuler = [X[idx]] + [sonuclar[k][0][idx] @ sonuclar[k][1] for k in k_listesi]
     for c, img in enumerate(goruntuler):

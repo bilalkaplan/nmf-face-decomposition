@@ -28,16 +28,16 @@ $$W \leftarrow W \odot \frac{X H^T}{W H H^T + \varepsilon}, \qquad H \leftarrow 
 | **10** | 106.80 | %14.55 |
 | **20** | 91.66 | %12.48 |
 
-* **Bileşenlerin Temsili:** $H$ matrisinin her satırı bir temel yüz desenini (basis image) gösterir. $k$ arttıkça hata düşer ve temel desenler kaba yüz hatlarından göz, gözlük çerçevesi, burun ve ağız/çene gibi yerel parçalara ayrışır.
-* **PCA / SVD'den Farkı:** PCA ve SVD pozitif ve negatif katsayılar kullanarak birbirini sönümleyen bütünsel öz-yüzler (eigenfaces) üretir. NMF yalnızca negatif olmayan değerlerle çalıştığı için toplamsal **parçalara ayırma (parts-based)** temsili sunar.
+* **Bileşenlerin Temsili:** $H$ matrisinin her satırı bir temel yüz desenini (basis image) gösterir. $k$ arttıkça hata düşer ve temel desenler genel yüz hatlarından göz, gözlük çerçevesi, burun ve ağız/çene gibi yerel parçalara ayrışır.
+* **PCA / SVD'den Farkı:** PCA ve SVD pozitif ve negatif katsayılar kullanarak birbirini iptal eden bütünsel öz-yüzler (eigenfaces) üretir. NMF yalnızca negatif olmayan değerlerle çalıştığı için toplamsal **parçalara ayırma (parts-based)** temsili sunar.
 
 ---
 
 ## Dosya Yapısı
 
 ```text
-ml_proje/
-├── nmf_from_scratch.py                 # Sıfırdan NMF kaynak kodu (~80 satır)
+nmf-face-decomposition/
+├── nmf_from_scratch.py                 # Sıfırdan NMF kaynak kodu
 ├── Rapor_Bilal_Kocakaplan_NMF.pdf      # Tek sayfalık proje raporu
 ├── requirements.txt                    # Gerekli Python paketleri
 ├── README.md                           # Proje açıklaması
