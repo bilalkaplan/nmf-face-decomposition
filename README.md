@@ -38,7 +38,7 @@ $$W \leftarrow W \odot \frac{X H^T}{W H H^T + \varepsilon}, \qquad H \leftarrow 
 ```text
 nmf-face-decomposition/
 ├── nmf_from_scratch.py                 # Sıfırdan NMF kaynak kodu
-├── Rapor_Bilal_Kocakaplan_NMF.pdf      # Tek sayfalık proje raporu
+├── Rapor_Bilal_Kocakaplan_NMF.pdf      # Proje raporu ve kaynak kod eki (PDF)
 ├── requirements.txt                    # Gerekli Python paketleri
 ├── README.md                           # Proje açıklaması
 └── outputs/
